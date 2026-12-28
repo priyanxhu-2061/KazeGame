@@ -9,7 +9,13 @@ A small browser game. Kaze, a sky courier, rides a paper plane over the sunset c
 - The plane slowly sinks. Touching the clouds ends the flight at once.
 - The longer you fly, the faster it gets, and storms start to drift.
 
-- Steer: arrow keys or WASD
+| | |
+| --- | --- |
+| Steer | Arrow keys, WASD, or drag with a finger or mouse |
+| Pause | P or Esc |
+| Sound | The button on the start and pause screens |
+
+Your best score is saved in your browser.
 
 ## Run it yourself
 
