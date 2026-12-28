@@ -52,6 +52,7 @@ function setPaused(value) {
   keys.clear();
   drag = null;
   $('panel').hidden = !value;
+  $('pause').hidden = value;
   if (!value) return $('play').blur();
   $('title').textContent = 'Paused';
   $('message').textContent = `Your score so far is ${score(game)}.`;
@@ -65,6 +66,7 @@ function takeOff() {
   wake();
   start(game);
   $('panel').hidden = true;
+  $('pause').hidden = false;
   $('play').blur();
 }
 
@@ -76,6 +78,7 @@ function land() {
   $('best').textContent = isBest ? 'That is your new best score!' : `Your best is ${best}.`;
   $('message').textContent = `You scored ${score(game)} and collected ${n} ${n === 1 ? 'letter' : 'letters'}.`;
   $('play').textContent = 'Fly again';
+  $('pause').hidden = true;
   $('panel').hidden = false;
   $('play').focus();
 }
@@ -108,6 +111,7 @@ for (const name of ['pointerup', 'pointercancel']) {
 }
 addEventListener('resize', resize);
 $('play').addEventListener('click', () => paused ? setPaused(false) : takeOff());
+$('pause').addEventListener('click', () => setPaused(true));
 $('mute').addEventListener('click', () => {
   muted = !muted;
   save(storage, 'muted', muted);

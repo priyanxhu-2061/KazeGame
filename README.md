@@ -12,7 +12,7 @@ A small browser game. Kaze, a sky courier, rides a paper plane over the sunset c
 | | |
 | --- | --- |
 | Steer | Arrow keys, WASD, or drag with a finger or mouse |
-| Pause | P or Esc |
+| Pause | P, Esc or the button in the top corner |
 | Sound | The button on the start and pause screens |
 
 Your best score is saved in your browser.
