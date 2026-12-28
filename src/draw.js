@@ -90,10 +90,32 @@ function kaze(c, time) {
   c.restore();
 }
 
+function letter(c, l, time) {
+  c.save();
+  c.translate(l.x, l.y + Math.sin(time * 4 + l.x * .02) * 3);
+  c.rotate(-.12);
+  shape(c, '#fff6e0', () => c.roundRect(-17, -12, 34, 24, 3));
+  c.beginPath(); c.moveTo(-16, -10); c.lineTo(0, 3); c.lineTo(16, -10);
+  c.lineWidth = 2; c.stroke();
+  shape(c, '#e8485a', () => c.arc(0, 3, 4.5, 0, TAU), 1.5);
+  c.restore();
+}
+
+function storm(c, s) {
+  const flash = Math.sin(s.age * 9 + s.base) > .2;
+  shape(c, flash ? '#ffe14d' : '#ffb02e', () => {
+    [[-6, 18], [12, 18], [4, 36], [14, 36], [-8, 66], [-1, 44], [-12, 44]].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](s.x + x, s.y + y));
+  });
+  puff(c, s.x, s.y + 2, 31, INK);
+  puff(c, s.x, s.y, 28, '#4a3a78');
+  puff(c, s.x - 4, s.y - 8, 17, '#6a559c');
+}
+
 function plane(c, g) {
   // Before take-off Kaze waits in front of the sun, clear of the title.
   const p = g.phase === 'ready' ? { x: 690, y: 325, vy: 0 } : g.plane;
   c.save();
+  if (g.safe && Math.sin(g.time * 40) > 0) c.globalAlpha = .35; // blink after a hit
   c.translate(p.x, p.y);
   c.rotate(Math.max(-.4, Math.min(.4, p.vy / 1100)));
   shape(c, '#d9a5b8', () => { c.moveTo(56, 0); c.lineTo(-46, 4); c.lineTo(-30, 24); });
@@ -109,6 +131,8 @@ export function draw(c, g) {
   row(c, d * .08, 330, 100, 17, '#c9739b');
   for (let i = 0; i < 2; i++) island(c, W + 120 - ((d * .2 + i * 620) % (W + 280)), 250 + i * 70, .6 + i * .2);
   row(c, d * .3, 250, SEA + 6, 58, '#f79fae');
+  g.letters.forEach(l => letter(c, l, g.time));
+  g.storms.forEach(s => storm(c, s));
   plane(c, g);
   row(c, d, 190, SEA + 50, 52, '#ffe3da');
 }

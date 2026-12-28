@@ -4,7 +4,10 @@ A small browser game. Kaze, a sky courier, rides a paper plane over the sunset c
 
 ## Play
 
-The plane slowly sinks, so keep steering up. Touching the clouds ends the flight.
+- You score by flying further. Each letter is worth 10 more points.
+- A storm costs one of your three planes. Lose all three and the flight ends.
+- The plane slowly sinks. Touching the clouds ends the flight at once.
+- The longer you fly, the faster it gets, and storms start to drift.
 
 - Steer: arrow keys or WASD
 
