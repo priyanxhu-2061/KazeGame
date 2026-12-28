@@ -1,4 +1,4 @@
-import { createGame, start, step, score, W, H } from './game.js';
+import { createGame, start, step, score, LIVES, W, H } from './game.js';
 import { draw } from './draw.js';
 
 const $ = id => document.getElementById(id);
@@ -24,6 +24,14 @@ function steering() {
   return v;
 }
 
+let shown = -1;
+function showLives() {
+  if (shown === game.lives) return;
+  shown = game.lives;
+  $('lives').innerHTML = Array.from({ length: LIVES }, (_, i) => `<i class="${i < shown ? '' : 'lost'}"></i>`).join('');
+  $('lives').setAttribute('aria-label', `${shown} of ${LIVES} planes left`);
+}
+
 function takeOff() {
   keys.clear();
   start(game);
@@ -32,8 +40,9 @@ function takeOff() {
 }
 
 function land() {
-  $('title').textContent = 'Into the clouds';
-  $('message').textContent = `You scored ${score(game)}.`;
+  const n = game.delivered;
+  $('title').textContent = game.lives ? 'Into the clouds' : 'Struck by a storm';
+  $('message').textContent = `You scored ${score(game)} and collected ${n} ${n === 1 ? 'letter' : 'letters'}.`;
   $('play').textContent = 'Fly again';
   $('panel').hidden = false;
   $('play').focus();
@@ -53,10 +62,10 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(.033, Math.max(0, (now - last) / 1000));
   last = now;
-  const before = game.phase;
   step(game, steering(), dt);
-  if (before === 'playing' && game.phase === 'over') land();
+  if (game.events.includes('over')) land();
   $('score').textContent = score(game);
+  showLives();
   c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   draw(c, game);
   requestAnimationFrame(frame);
